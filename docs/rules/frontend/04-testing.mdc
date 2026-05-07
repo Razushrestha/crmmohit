@@ -1,0 +1,38 @@
+---
+alwaysApply: true
+---
+
+# Frontend Rule 04 - Testing
+
+> Scope: `document-fe`
+> Enforcement: strict
+
+## Required Test Layers
+
+- Unit tests for hooks, utilities, and core UI behaviors
+- Component tests for user-visible states and interactions
+- E2E tests for mission-critical flows
+
+## Required Coverage Areas
+
+- Auth/OTP entry and failure messaging
+- Request list/detail loading, empty, and error states
+- Upload workflows and status updates
+- Review/rejection/resubmission user paths
+
+## Tooling Rules
+
+- Use React Testing Library for behavior-focused tests
+- Use MSW for API mocking in tests
+- Use Playwright for end-to-end browser coverage
+
+## Quality Gates
+
+- No merge with failing frontend tests
+- Lint and type checks must pass
+- Flaky tests are blockers and must be stabilized
+
+## Prohibited
+
+- Snapshot-heavy tests without behavior assertions
+- Testing implementation details over user outcomes

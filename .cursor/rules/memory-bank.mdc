@@ -1,0 +1,49 @@
+---
+description: SmartDocs Memory Bank — read at task start; keep in sync with repo
+globs:
+alwaysApply: true
+---
+# Memory Bank (SmartDocs)
+
+This project stores the Memory Bank as **real files** at the **repository root** (not a generic template). On every task, read **`/CLAUDE.md` first** (authoritative rules), then these files in order when you need product/architecture context:
+
+1. `memory-bank/projectbrief.md` — scope and authority
+2. `memory-bank/productContext.md` — actors and product goals
+3. `memory-bank/systemPatterns.md` — monorepo layout, platform vs tenant, API patterns
+4. `memory-bank/techContext.md` — stack, ports, env, commands
+5. `memory-bank/activeContext.md` — what we are doing *now* and the next platform batch
+6. `memory-bank/progress.md` — what works, what is next, known gaps
+
+Also use:
+
+- `docs/architecture/organization-rbac-and-security.md` (tenant)
+- `docs/architecture/platform-rbac.md` (platform operators)
+- `docs/project-standards.md` (repo map and standards)
+
+## Hierarchy (conceptual)
+
+```mermaid
+flowchart TD
+  CL[CLAUDE.md] --> PB[memory-bank/projectbrief.md]
+  PB --> PC[productContext]
+  PB --> SP[systemPatterns]
+  PB --> TC[techContext]
+  PC --> AC[activeContext]
+  SP --> AC
+  TC --> AC
+  AC --> PR[progress]
+```
+
+## When to update the Memory Bank
+
+- After a significant feature (especially platform or RBAC)
+- When the user says **update memory bank** (review **all** six files, especially `activeContext` + `progress`)
+- When you discover a stable pattern that should survive session resets (also consider `CLAUDE.md` for rules)
+
+## Relationship to other Cursor rules
+
+- `core.mdc` — plan vs act mode for this workspace
+- `CLAUDE.md` — always wins for engineering rules
+- `memory-bank/*` — project facts, structure, and current focus for agents after a memory reset
+
+REMEMBER: The Memory Bank is the primary on-disk snapshot of *current* project state for agents; keep it **accurate** and **concrete** (paths, role names, API prefixes).

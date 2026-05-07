@@ -1,0 +1,40 @@
+---
+alwaysApply: true
+---
+
+# Backend Rule 04 - Testing
+
+> Scope: `document-be`
+> Enforcement: strict
+
+## Required Test Layers
+
+- Unit tests for services/actions/domain rules
+- Feature/integration tests for API endpoints and policies
+- Queue/cache tests for async and invalidation behavior
+
+## Required Coverage Areas
+
+- Auth/OTP request and verification edge cases
+- Role + ownership authorization outcomes
+- Request/document status transition rules
+- Upload + review + reminder workflows
+- Audit log emission on state changes
+
+## Tooling Rules
+
+- Use PHPUnit/Pest for backend tests.
+- Mock external providers only (SMS, email, S3, malware scanners).
+- Keep database-backed tests isolated and deterministic.
+
+## Quality Gates
+
+- No merge with failing backend tests
+- Migration rollback path must be testable
+- Critical workflows require feature-level test coverage
+
+## Prohibited
+
+- Controller-only happy-path tests with no policy checks
+- Reliance on shared mutable test data across suites
+- Skipping tests for “temporary” endpoints

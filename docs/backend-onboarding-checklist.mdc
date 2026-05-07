@@ -1,0 +1,77 @@
+---
+alwaysApply: true
+---
+
+# Backend Onboarding Checklist
+
+Before we start module implementation, the following must be true or provided.
+
+## Runtime Prerequisites
+
+- [x] PHP 8.3+ installed
+- [x] Composer installed
+- [ ] Redis installed and running locally (`redis-cli ping` returns `PONG`)
+- [x] MySQL reachable (Aiven managed cluster)
+
+## Composer Packages Required
+
+```bash
+composer require predis/predis \
+  spatie/laravel-permission \
+  twilio/sdk \
+  league/flysystem-aws-s3-v3
+```
+
+## Info Needed From Product Owner
+
+### Identity / Org Seed
+- [ ] Initial Admin email and name (for first seeded superuser)
+- [ ] Default Organization name (first tenant)
+- [ ] Default timezone (currently `UTC`; confirm or change to `Australia/Sydney`?)
+
+### Data Retention
+- [ ] Default retention profile (`short` 30d, `standard` 365d, `compliance` 7y)
+
+### Storage (Cloudflare R2)
+- [ ] R2 Account endpoint URL (e.g., `https://<accountid>.r2.cloudflarestorage.com`)
+- [ ] R2 Bucket name
+- [ ] R2 Access Key ID + Secret
+- [ ] R2 public CDN URL (optional, if used)
+
+### SMS (Twilio)
+- [ ] Twilio Account SID
+- [ ] Twilio Auth Token
+- [ ] Twilio "from" number (+E.164 format)
+
+### Email (decide later, logged until then)
+- [ ] Provider (SES / SendGrid / Postmark)
+- [ ] From email + from name (currently `noreply@smartdocs.local`)
+
+### Aiven MySQL SSL (recommended)
+- [ ] Download Aiven CA cert PEM file
+- [ ] Save to `document-be/storage/certs/aiven-mysql-ca.pem`
+- [ ] Set `MYSQL_ATTR_SSL_CA=storage/certs/aiven-mysql-ca.pem` in `.env`
+
+Until CA file provided, `DB_SSL_MODE=REQUIRED` enables TLS without cert pinning (acceptable for dev, not prod).
+
+### Tenancy & Roles
+- [x] Multi-tenant from day one (confirmed)
+- [x] Broker scope = organization-wide (confirmed)
+- [ ] Confirm role list: `admin`, `broker`, `operations`, `primary_applicant`, `secondary_applicant`
+
+### Deployment
+- [x] Laravel Forge (confirmed)
+- [ ] Production domain (e.g., `api.smartdocs.app`)
+- [ ] Staging domain (optional)
+
+## Once Above Is Set
+
+Proceed to implementation Batch 1:
+- Organizations + Users + Roles (spatie) migrations
+- Sanctum auth scaffolding
+- OTP module (request + verify with Redis state)
+- Request module skeleton + lifecycle state machine
+- Document and DocumentFile skeleton
+- Audit log infrastructure
+- Versioned API endpoints + policies
+- First Pest/PHPUnit feature tests

@@ -1,0 +1,56 @@
+---
+alwaysApply: true
+---
+
+# Backend Rule 03 - Security and Audit
+
+> Scope: `document-be`
+> Enforcement: strict
+
+## Authentication
+
+- Internal users: secure token/session strategy with short-lived access.
+- External users: OTP-based authentication with strict TTL and attempt limits.
+- OTP and sensitive auth artifacts must be hashed in Redis/storage.
+
+## Authorization
+
+- Enforce middleware auth checks on protected routes.
+- Enforce role and resource ownership checks via policies/services.
+- Deny-by-default for unclear access paths.
+
+## Validation and Data Safety
+
+- Validate all inbound payloads via Form Requests.
+- Use Eloquent/query builder parameterization for query safety.
+- Never trust client-provided identifiers without ownership checks.
+
+## File and Storage Security
+
+- S3 private bucket only.
+- Use presigned URLs with short expiries.
+- Enforce file size/type rules and queue malware scans.
+- Keep quarantined files inaccessible to standard users.
+
+## Audit Logging
+
+All state-changing operations must append immutable audit entries:
+- actor, action, entity, before/after state, timestamp, request context
+
+Mandatory audit domains:
+- auth events
+- request lifecycle transitions
+- document upload/review outcomes
+- admin role/permission changes
+
+## Secrets and Transport
+
+- Secrets from env/secret manager only.
+- No secrets in logs or API responses.
+- TLS-only traffic and strict CORS policy.
+
+## Prohibited
+
+- Plaintext OTP storage
+- Public S3 object access for protected documents
+- Security-by-obscurity flows without enforceable server checks

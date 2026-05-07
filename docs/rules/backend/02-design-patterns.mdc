@@ -1,0 +1,39 @@
+---
+alwaysApply: true
+---
+
+# Backend Rule 02 - Design Patterns
+
+> Scope: `document-be`
+> Enforcement: strict
+
+## Required Patterns
+
+### 1) Form Request Pattern
+- Validate every non-trivial payload with dedicated Form Request classes.
+
+### 2) Action/Service Pattern
+- One action/service method per business use-case.
+- Keep methods focused and side effects explicit.
+
+### 3) Repository Pattern
+- Encapsulate complex read/write queries.
+- Prevent query logic from leaking into controllers/actions.
+
+### 4) Policy Pattern
+- Use Policies/Gates for role and ownership authorization checks.
+
+### 5) Event + Listener Pattern
+- Emit events on key domain transitions.
+- Handle notifications/audit/background effects via listeners/jobs.
+
+### 6) Queue Pattern
+- External I/O and expensive tasks run in queue workers.
+- Jobs must be idempotent and retry-safe.
+
+## Prohibited
+
+- God services handling multiple bounded contexts
+- Hidden writes in getters/accessors
+- State transitions spread across unrelated files
+- Unbounded retries without failure handling policy

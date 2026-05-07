@@ -1,0 +1,25 @@
+---
+alwaysApply: true
+---
+
+# Rule 02 - Cross-Cutting Design Patterns
+
+> Scope: whole platform
+> Enforcement: strict
+
+Detailed design pattern rules live in:
+- `docs/rules/frontend/02-design-patterns.md`
+- `docs/rules/backend/02-design-patterns.md`
+
+## Mandatory Shared Principles
+
+- Keep separation of concerns strict (UI, orchestration, domain, infrastructure).
+- Keep side effects explicit and testable.
+- Prefer composition over inheritance-heavy abstractions.
+- Optimize for readability and maintainability over short-term cleverness.
+
+## Prohibited Across All Services
+
+- Hidden cross-layer coupling
+- Silent error swallowing
+- Shared mutable global state as implicit communication
