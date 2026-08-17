@@ -82,6 +82,7 @@
     "eslint-plugin-tailwindcss": "^3.18.3",
     "husky": "^9.1.7",
     "jsdom": "^29.0.2",
+    "lightningcss-darwin-arm64": "1.32.0",
     "lint-staged": "^16.4.0",
     "msw": "^2.13.5",
     "prettier": "^3.8.3",
