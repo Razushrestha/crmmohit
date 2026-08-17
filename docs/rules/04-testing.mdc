@@ -1,0 +1,24 @@
+---
+alwaysApply: true
+---
+
+# Rule 04 - Cross-Cutting Testing
+
+> Scope: whole platform
+> Enforcement: strict
+
+Detailed rules live in:
+- `docs/rules/frontend/04-testing.md`
+- `docs/rules/backend/04-testing.md`
+
+## Mandatory Shared Principles
+
+- No feature is complete without tests.
+- Test behavior and business outcomes, not internals.
+- Keep suites deterministic and maintainable.
+- Failing or flaky tests block release.
+
+## Mandatory Quality Gates
+
+- CI must enforce lint, static checks, and test pass status.
+- Coverage thresholds are enforced and cannot be reduced silently.

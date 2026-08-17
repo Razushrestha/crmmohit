@@ -1,0 +1,59 @@
+---
+alwaysApply: true
+---
+
+# Frontend Rule 01 - Architecture
+
+> Scope: `document-fe` (Next.js)
+> Enforcement: strict
+
+## Core Principle
+
+Frontend is a presentation layer, not a source of business truth.
+
+- UI handles rendering and user interaction.
+- Backend remains source of truth for business rules and authorization.
+- Prefer simple, composable modules over clever abstractions.
+
+## Required Structure
+
+```text
+document-fe/src/
+├── app/
+├── components/
+│   ├── shared/
+│   └── features/
+├── hooks/
+├── lib/
+│   ├── api/
+│   ├── auth/
+│   └── utils/
+├── stores/
+└── types/
+```
+
+## Rendering Rules
+
+- Use Server Components by default.
+- Use Client Components only for interaction/browser APIs.
+- Keep data loading close to routes/layouts.
+- Do not move backend business logic into frontend helpers.
+
+## State Rules
+
+- Server state: TanStack Query.
+- Local UI state: component state or minimal store.
+- URL state: query params and route segments.
+- Do not duplicate server state in UI stores.
+
+## API Boundary Rules
+
+- API calls only through typed functions in `lib/api`.
+- No raw API calls inside deeply nested presentational components.
+- Every user-visible failure state must have a clear UX path.
+
+## Prohibited
+
+- Direct data-source access outside backend APIs.
+- Feature logic spread across unrelated folders.
+- Hidden coupling between pages via global mutable state.

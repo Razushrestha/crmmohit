@@ -1,0 +1,27 @@
+---
+alwaysApply: true
+---
+
+# Rule 01 - Cross-Cutting Architecture
+
+> Scope: whole platform
+> Enforcement: strict
+
+This file defines shared architecture guardrails.
+Detailed implementation rules live in:
+- `docs/rules/frontend/01-architecture.md`
+- `docs/rules/backend/01-architecture.md`
+
+## Non-Negotiable Constraints
+
+- Frontend and backend are independently deployable.
+- Backend is the only authority for business and security decisions.
+- Clear layer boundaries are mandatory in both codebases.
+- No direct frontend access to MySQL, Redis, or S3.
+- Long-running operations are asynchronous via queues/jobs.
+
+## Decision Governance
+
+Significant architecture changes require an ADR:
+- path: `docs/adr/YYYY-MM-DD-title.md`
+- format: Context -> Decision -> Consequences

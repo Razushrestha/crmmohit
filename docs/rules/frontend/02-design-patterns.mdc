@@ -1,0 +1,37 @@
+---
+alwaysApply: true
+---
+
+# Frontend Rule 02 - Design Patterns
+
+> Scope: `document-fe`
+> Enforcement: strict
+
+## Required Patterns
+
+### 1) Route Composition Pattern
+- Route segment owns loading, error, and empty states.
+- Feature components receive typed props and stay focused.
+
+### 2) API Client Pattern
+- Keep one API module per domain (`requests.api.ts`, `documents.api.ts`).
+- Normalize responses/errors in one place.
+
+### 3) Query Hook Pattern
+- Wrap TanStack Query usage in custom hooks.
+- Co-locate query keys, stale times, and invalidation logic.
+
+### 4) Form Pattern
+- React Hook Form + Zod schema per form.
+- Map backend validation errors to field-level UI states.
+
+### 5) Feature Folder Pattern
+- Co-locate feature-specific components, hooks, and UI logic.
+- Keep `shared` for truly reusable UI only.
+
+## Anti-Patterns (Disallowed)
+
+- Fetch logic duplicated across multiple components
+- UI components directly parsing backend error payload formats
+- Massive page components mixing fetch, transform, and render
+- Overuse of global stores for short-lived local state

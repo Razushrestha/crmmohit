@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #fdf4ff;
+  --secondary-foreground: #4c1d95;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --accent: #fdf4ff;
+  --accent-foreground: #4c1d95;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #a855f7;
+  --chart-1: #ec4899;
+  --chart-2: #8b5cf6;
+  --chart-3: #38bdf8;
+  --chart-4: #6366f1;
+  --chart-5: #f59e0b;
+  --radius: 0.95rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #8b5cf6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f8fafc;
+  --sidebar-accent-foreground: #334155;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #a855f7;
+  --gradient-brand: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+  --gradient-blue: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+  --gradient-orange: linear-gradient(135deg, #f59e0b 0%, #fb7185 100%);
+  --gradient-green: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  --gradient-violet: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+  --shadow-elevated: 0 12px 30px rgba(99, 102, 241, 0.16);
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --card: #0b1120;
+  --card-foreground: #f8fafc;
+  --popover: #0b1120;
+  --popover-foreground: #f8fafc;
+  --primary: #c084fc;
+  --primary-foreground: #1e1b4b;
+  --secondary: #111827;
+  --secondary-foreground: #e2e8f0;
+  --muted: #111827;
+  --muted-foreground: #94a3b8;
+  --accent: #111827;
+  --accent-foreground: #e2e8f0;
+  --destructive: #f87171;
+  --border: rgb(148 163 184 / 20%);
+  --input: rgb(148 163 184 / 22%);
+  --ring: #a855f7;
+  --chart-1: #ec4899;
+  --chart-2: #8b5cf6;
+  --chart-3: #38bdf8;
+  --chart-4: #6366f1;
+  --chart-5: #f59e0b;
+  --sidebar: #0b1120;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-primary: #a855f7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #111827;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgb(148 163 184 / 20%);
+  --sidebar-ring: #c084fc;
+  --shadow-elevated: 0 12px 28px rgba(6, 8, 24, 0.35);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(236, 72, 153, 0.08), transparent 34%),
+      radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.08), transparent 34%);
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .bg-brand-gradient {
+    background: var(--gradient-brand);
+  }
+
+  .bg-blue-gradient {
+    background: var(--gradient-blue);
+  }
+
+  .bg-orange-gradient {
+    background: var(--gradient-orange);
+  }
+
+  .bg-violet-gradient {
+    background: var(--gradient-violet);
+  }
+
+  .bg-green-gradient {
+    background: var(--gradient-green);
+  }
+
+  /** One-shot emphasis when a blueprint category is saved with Publish on (templates panel). */
+  @keyframes smartdocs-category-publish-glow {
+    0% {
+      box-shadow: 0 0 28px -6px rgba(16, 185, 129, 0.55);
+      outline: 2px solid rgba(16, 185, 129, 0.5);
+      outline-offset: 0;
+    }
+    100% {
+      box-shadow: none;
+      outline-color: transparent;
+    }
+  }
+
+  .smartdocs-category-publish-glow {
+    animation: smartdocs-category-publish-glow 4s ease-out forwards;
+  }
+}

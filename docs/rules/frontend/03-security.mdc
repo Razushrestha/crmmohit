@@ -1,0 +1,34 @@
+---
+alwaysApply: true
+---
+
+# Frontend Rule 03 - Security
+
+> Scope: `document-fe`
+> Enforcement: strict
+
+## Security Principles
+
+- Frontend checks improve UX; backend enforces security.
+- Never trust client-side state, route params, or hidden form fields.
+- Minimize sensitive data exposure in browser memory and logs.
+
+## Required Controls
+
+- Use secure auth/session flows agreed with backend.
+- Do not store sensitive tokens in localStorage when avoidable.
+- Do not log secrets, OTPs, or personally sensitive payloads.
+- Sanitize/escape user-generated content before rendering rich content.
+- Validate uploaded file metadata on UI for UX, but rely on backend enforcement.
+
+## Network and Error Handling
+
+- Call APIs only over HTTPS endpoints.
+- Centralize error handling for auth expiry and permission failures.
+- Show safe user-facing messages; never expose backend internals.
+
+## Prohibited
+
+- Hardcoded secrets in source
+- Security assumptions based only on hidden UI paths
+- Role/permission gating only on frontend without backend checks

@@ -1,0 +1,21 @@
+---
+alwaysApply: true
+---
+
+# Rule 03 - Cross-Cutting Security and Audit
+
+> Scope: whole platform
+> Enforcement: strict
+> Baseline: OWASP Top 10 and fintech-grade controls
+
+Detailed rules live in:
+- `docs/rules/frontend/03-security.md`
+- `docs/rules/backend/03-security-audit.md`
+
+## Non-Negotiable Constraints
+
+- No hardcoded secrets in any repository file.
+- Backend is security source of truth.
+- Every state change must be auditable.
+- Sensitive data exposure must be minimized in logs, errors, and telemetry.
+- Security regressions are release blockers.

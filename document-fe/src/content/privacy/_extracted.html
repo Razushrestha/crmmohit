@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — [Platform Name]</title>
+    <style>
+        :root {
+            --dark-blue: #1B3A6B;
+            --mid-blue: #2E5FA3;
+            --accent: #C8973A;
+            --body: #1A1A2E;
+            --bg: #F8F9FB;
+            --surface: #FFFFFF;
+            --border: #E2E8F0;
+            --muted: #64748B;
+            --radius: 8px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 30px rgba(27,58,107,0.12);
+            --max-width: 880px;
+            --sidebar-width: 280px;
+            --header-height: 64px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--header-height) + 24px);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--body);
+            line-height: 1.65;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--dark-blue), var(--mid-blue));
+            border-radius: var(--radius);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .version-badge {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-weight: 500;
+            font-size: 12px;
+            color: var(--mid-blue);
+        }
+
+        /* Layout */
+        .layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            gap: 48px;
+            padding: 40px 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding: 24px;
+            }
+        }
+
+        /* Sidebar / TOC */
+        .sidebar {
+            position: sticky;
+            top: calc(var(--header-height) + 32px);
+            height: fit-content;
+            max-height: calc(100vh - var(--header-height) - 64px);
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .sidebar::-webkit-scrollbar { width: 6px; }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 100px;
+        }
+
+        .toc-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 16px;
+            padding-left: 12px;
+        }
+
+        .toc-list {
+            list-style: none;
+            border-left: 2px solid var(--border);
+            padding-left: 0;
+        }
+
+        .toc-list li { margin: 2px 0; }
+
+        .toc-list a {
+            display: block;
+            padding: 6px 12px;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 13px;
+            border-radius: 0 6px 6px 0;
+            transition: all 0.15s;
+            line-height: 1.4;
+        }
+
+        .toc-list a:hover,
+        .toc-list a.active {
+            color: var(--dark-blue);
+            background: rgba(27,58,107,0.06);
+            font-weight: 600;
+        }
+
+        .toc-list a.active {
+            border-left: 2px solid var(--accent);
+            margin-left: -2px;
+        }
+
+        .toc-h2 { padding-left: 12px !important; }
+        .toc-h3 { padding-left: 24px !important; font-size: 12px !important; }
+
+        /* Main Content */
+        .content {
+            max-width: var(--max-width);
+        }
+
+        .doc-header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .doc-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--dark-blue), var(--mid-blue));
+            color: white;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+        }
+
+        .doc-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark-blue);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .doc-subtitle {
+            font-size: 20px;
+            color: var(--muted);
+            font-weight: 400;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .doc-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .doc-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 48px;
+            scroll-margin-top: calc(var(--header-height) + 24px);
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--mid-blue);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2 .section-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 14px;
+            color: var(--mid-blue);
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--body);
+            margin: 32px 0 16px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        h3 .section-num {
+            font-size: 15px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .clause {
+            margin: 16px 0;
+            padding: 16px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .clause::before {
+            content: attr(data-num);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--mid-blue);
+            border-radius: var(--radius) 0 0 var(--radius);
+            opacity: 0.3;
+        }
+
+        .clause:hover::before {
+            opacity: 1;
+            background: var(--accent);
+        }
+
+        .clause-header {
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .clause p {
+            margin: 0;
+            text-align: justify;
+        }
+
+        .sub-clause {
+            margin: 12px 0 12px 32px;
+            padding: 12px 16px;
+            background: rgba(27,58,107,0.02);
+            border-left: 3px solid var(--border);
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .sub-clause:hover {
+            border-left-color: var(--accent);
+            background: rgba(27,58,107,0.04);
+        }
+
+        .sub-clause strong {
+            color: var(--dark-blue);
+        }
+
+        /* Email Marketing Highlight */
+        .marketing-highlight {
+            background: linear-gradient(135deg, rgba(200,151,58,0.08), rgba(200,151,58,0.03));
+            border: 1px solid rgba(200,151,58,0.25);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .marketing-highlight::before {
+            content: "NEW";
+            position: absolute;
+            top: -10px;
+            left: 16px;
+            background: var(--accent);
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 100px;
+            letter-spacing: 0.05em;
+        }
+
+        .marketing-highlight h4 {
+            color: var(--accent);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Notice Box */
+        .notice {
+            background: linear-gradient(135deg, rgba(200,151,58,0.08), rgba(200,151,58,0.02));
+            border: 1px solid rgba(200,151,58,0.3);
+            border-left: 4px solid var(--accent);
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            margin: 24px 0;
+            font-style: italic;
+            color: var(--body);
+        }
+
+        .notice strong {
+            color: var(--dark-blue);
+            font-style: normal;
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Lists */
+        ul.clean {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul.clean li {
+            padding: 8px 0 8px 28px;
+            position: relative;
+        }
+
+        ul.clean li::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 18px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 64px;
+            padding: 40px 0;
+            border-top: 2px solid var(--dark-blue);
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .doc-footer strong {
+            color: var(--dark-blue);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        /* Utilities */
+        .text-center { text-align: center; }
+        .mb-0 { margin-bottom: 0 !important; }
+        .mt-8 { margin-top: 32px; }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            color: var(--dark-blue);
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Print */
+        @media print {
+            .site-header, .sidebar, .back-to-top { display: none; }
+            .layout { grid-template-columns: 1fr; padding: 0; }
+            .content { max-width: 100%; }
+            body { background: white; color: black; }
+            .clause { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+            h2 { page-break-after: avoid; }
+        }
+
+        /* Mobile */
+        @media (max-width: 640px) {
+            .doc-title { font-size: 28px; }
+            h2 { font-size: 22px; }
+            h3 { font-size: 18px; }
+            .clause { padding: 14px 16px; }
+            .sub-clause { margin-left: 16px; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="brand">
+                <div class="brand-mark">P</div>
+                <span>[Platform Name]</span>
+            </a>
+            <div class="header-meta">
+                <span class="version-badge">Version 1.1</span>
+                <span>Effective [Effective Date]</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="toc-title">Table of Contents</div>
+            <ul class="toc-list">
+                <li><a href="#intro" class="toc-h2">1. Introduction & Scope</a></li>
+                <li><a href="#definitions" class="toc-h2">2. Definitions</a></li>
+                <li><a href="#data-collect" class="toc-h2">3. Data We Collect</a></li>
+                <li><a href="#data-use" class="toc-h2">4. How We Use Information</a></li>
+                <li><a href="#legal-bases" class="toc-h2">5. Legal Bases</a></li>
+                <li><a href="#consent" class="toc-h2">6. Consent & Authorisation</a></li>
+                <li><a href="#sharing" class="toc-h2">7. Data Sharing</a></li>
+                <li><a href="#transfers" class="toc-h2">8. Cross-Border Transfers</a></li>
+                <li><a href="#retention" class="toc-h2">9. Data Retention</a></li>
+                <li><a href="#security" class="toc-h2">10. Data Security</a></li>
+                <li><a href="#breach" class="toc-h2">11. Breach Response</a></li>
+                <li><a href="#ai" class="toc-h2">12. AI Processing</a></li>
+                <li><a href="#rights" class="toc-h2">13. Your Privacy Rights</a></li>
+                <li><a href="#children" class="toc-h2">14. Children's Privacy</a></li>
+                <li><a href="#third-party" class="toc-h2">15. Third-Party Links</a></li>
+                <li><a href="#disclaimer" class="toc-h2">16. Disclaimers</a></li>
+                <li><a href="#cookies" class="toc-h2">17. Cookies</a></li>
+                <li><a href="#changes" class="toc-h2">18. Changes</a></li>
+                <li><a href="#contact" class="toc-h2">19. Contact</a></li>
+                <li><a href="#governing" class="toc-h2">20. Governing Law</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="doc-header">
+                <div class="doc-label">Legal Document</div>
+                <h1 class="doc-title">Privacy Policy</h1>
+                <p class="doc-subtitle">Including Disclaimer Provisions & Email Marketing</p>
+                <div class="doc-meta">
+                    <span>📅 Effective Date: [Effective Date]</span>
+                    <span>📋 Version 1.1</span>
+                    <span>🌐 [Jurisdiction]</span>
+                </div>
+            </div>
+
+            <div class="notice">
+                <strong>Important Notice</strong>
+                This Privacy Policy governs the collection, use, processing, storage, and disclosure of personal and sensitive information by [Company Name] through the [Platform Name] platform. By accessing or using the Platform, you acknowledge that you have read, understood, and agree to be bound by this Privacy Policy.
+            </div>
+
+            <!-- Section 1 -->
+            <section class="section" id="intro">
+                <h2><span class="section-num">1</span> Introduction and Scope</h2>
+                
+                <div class="clause" data-num="1.1">
+                    <p>[Company Name] ("Company") operates [Platform Name] ("Platform"), a secure, cloud-based document request and client portal system accessible at [Website URL]. This Privacy Policy applies to all users of the Platform, including businesses and organisations that subscribe to the Platform ("Business Clients"), end-users who interact with the Platform on behalf of Business Clients ("End Users" or "Clients"), authorised personnel, administrators, and any other individuals whose personal data is processed through the Platform.</p>
+                </div>
+
+                <div class="clause" data-num="1.2">
+                    <p>This Privacy Policy applies globally and is intended to comply with applicable data protection and privacy laws across multiple jurisdictions, including but not limited to: the General Data Protection Regulation (GDPR) (EU) 2016/679; the UK GDPR; the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA); the Australian Privacy Act 1988 (Cth) and the Australian Privacy Principles (APPs); PIPEDA (Canada); the Privacy Act 2020 (New Zealand); the PDPA of Singapore and Malaysia; CASL; CAN-SPAM; and other applicable national, regional, or sector-specific privacy laws.</p>
+                </div>
+
+                <div class="clause" data-num="1.3">
+                    <p>Where applicable local law provides greater rights to data subjects than those described in this Privacy Policy, the Company will comply with such local law requirements.</p>
+                </div>
+
+                <div class="clause" data-num="1.4">
+                    <p>This Privacy Policy must be read in conjunction with the Platform's Terms and Conditions and Cookie Policy, both of which are incorporated by reference.</p>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section class="section" id="definitions">
+                <h2><span class="section-num">2</span> Definitions</h2>
+                <p>For the purposes of this Privacy Policy, the following terms shall have the meanings ascribed to them below:</p>
+
+                <div class="clause" data-num="2.1">
+                    <span class="clause-header">Personal Data</span>
+                    <p>Any information relating to an identified or identifiable natural person, including but not limited to names, identification numbers, location data, online identifiers, financial data, and factors specific to the physical, physiological, genetic, mental, economic, cultural, or social identity of a natural person.</p>
+                </div>
+
+                <div class="clause" data-num="2.2">
+                    <span class="clause-header">Sensitive Personal Data</span>
+                    <p>Personal data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, genetic data, biometric data, health data, sex life, sexual orientation, financial data, and any other categories designated as sensitive under applicable law.</p>
+                </div>
+
+                <div class="clause" data-num="2.16">
+                    <span class="clause-header">Direct Marketing</span>
+                    <p>Any communication (including email, SMS, or other electronic messaging) sent by or on behalf of the Company for the purpose of promoting the Platform, related services, events, or other commercial interests, and which is not strictly necessary for the performance of a contract or compliance with a legal obligation.</p>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section class="section" id="data-collect">
+                <h2><span class="section-num">3</span> Data We Collect</h2>
+
+                <h3><span class="section-num">3.1</span> Information Provided Directly</h3>
+                <p>The Company and/or Business Clients may collect the following categories of Personal Data:</p>
+
+                <div class="clause" data-num="3.1.1">
+                    <span class="clause-header">Identity and Contact Information</span>
+                    <p>Full legal name, date of birth, gender, nationality, residential and postal address, email address, telephone number, mobile number, job title, organisation name, and other contact details.</p>
+                </div>
+
+                <div class="clause" data-num="3.1.12">
+                    <span class="clause-header">Marketing Preferences</span>
+                    <p>Communication preferences, opt-in/opt-out status, subscription history, and marketing engagement data (e.g., email open and click activity).</p>
+                </div>
+
+                <h3><span class="section-num">3.2</span> Verification and Assessment Data</h3>
+                <div class="clause" data-num="3.2.1">
+                    <span class="clause-header">Credit Information</span>
+                    <p>Subject to applicable law and with appropriate authorisation, the Platform may facilitate credit checks, credit assessments, and credit reporting through authorised credit reference agencies.</p>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section class="section" id="data-use">
+                <h2><span class="section-num">4</span> How We Use Your Information</h2>
+
+                <h3><span class="section-num">4.1</span> Primary Purposes</h3>
+
+                <div class="marketing-highlight">
+                    <h4>📧 Email Marketing Clause</h4>
+                    <div class="clause" data-num="4.1.11" style="border:none; box-shadow:none; padding:0;">
+                        <span class="clause-header">Direct Marketing and Communications</span>
+                        <p>To send promotional materials, newsletters, product updates, service announcements, event invitations, and other marketing communications to Business Clients and, where lawful consent has been obtained, to End Users. Marketing communications will clearly identify the Company as the sender and include a functional unsubscribe mechanism.</p>
+                    </div>
+                </div>
+
+                <div class="clause" data-num="4.1.1">
+                    <span class="clause-header">Platform Operation and Service Delivery</span>
+                    <p>To provide, operate, maintain, and improve the Platform; to authenticate users; to enable document request, upload, download, review, and management workflows; and to fulfil the contractual obligations owed to Business Clients.</p>
+                </div>
+
+                <div class="clause" data-num="4.1.6">
+                    <span class="clause-header">AI-Powered Document Analysis</span>
+                    <p>To process uploaded documents using OCR, data extraction, AI analysis, and automated classification technologies to extract structured data, identify document types, verify document integrity, and assist in workflow automation.</p>
+                </div>
+
+                <h3><span class="section-num">4.2</span> Secondary Purposes</h3>
+
+                <div class="marketing-highlight">
+                    <h4>📊 Marketing Analytics</h4>
+                    <div class="clause" data-num="4.2.4" style="border:none; box-shadow:none; padding:0;">
+                        <span class="clause-header">Marketing Analytics and Personalisation</span>
+                        <p>To analyse engagement with marketing communications (including open rates, click-through rates, and conversion metrics), measure campaign effectiveness, segment audiences, and personalise marketing content, using anonymised or aggregated data where possible. Marketing analytics do not constitute "sharing" or "targeted advertising" under applicable law where data is processed solely within the Company's systems and not disclosed to third parties for their own marketing purposes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section class="section" id="legal-bases">
+                <h2><span class="section-num">5</span> Legal Bases for Processing</h2>
+
+                <div class="marketing-highlight">
+                    <h4>⚖️ Marketing Legal Basis</h4>
+                    <div class="clause" data-num="5.8" style="border:none; box-shadow:none; padding:0;">
+                        <span class="clause-header">Direct Marketing</span>
+                        <p>Processing of Personal Data for direct marketing purposes is based on:</p>
+                        <div class="sub-clause">
+                            <strong>(a) Legitimate Interests</strong> — for Business Clients who have an existing commercial relationship with the Company, where such interests are not overridden by the data subject's rights; or
+                        </div>
+                        <div class="sub-clause">
+                            <strong>(b) Consent</strong> — for End Users and other individuals who have provided explicit, informed consent to receive marketing communications, or where another lawful basis applies under applicable law (e.g., soft opt-in for similar products/services where permitted).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clause" data-num="5.2">
+                    <span class="clause-header">Contract Performance</span>
+                    <p>Processing necessary for the performance of a contract with the Business Client or End User, or to take pre-contractual steps at the data subject's request.</p>
+                </div>
+
+                <div class="clause" data-num="5.4">
+                    <span class="clause-header">Legitimate Interests</span>
+                    <p>Processing necessary for the Company's or Business Client's legitimate interests, where such interests are not overridden by the data subject's rights and freedoms. Legitimate interests include fraud prevention, information security, audit trail maintenance, improving the Platform, enforcing legal rights, and — in the case of Business Clients with an existing commercial relationship — direct marketing of similar products and services, subject to the right to opt out.</p>
+                </div>
+
+                <div class="clause" data-num="5.5">
+                    <span class="clause-header">Consent</span>
+                    <p>Where required by applicable law, the Company will obtain explicit, freely given, specific, informed, and unambiguous consent before processing Sensitive Personal Data, conducting credit checks, performing biometric verification, processing data for secondary purposes, or sending direct marketing communications to End Users.</p>
+                </div>
+            </section>
+
+            <!-- Section 6 -->
+            <section class="section" id="consent">
+                <h2><span class="section-num">6</span> Consent and Authorisation</h2>
+
+                <div class="marketing-highlight">
+                    <h4>✅ Marketing Consent & Opt-Out</h4>
+                    <div class="clause" data-num="6.2.7" style="border:none; box-shadow:none; padding:0;">
+                        <span class="clause-header">Marketing Communications</span>
+                        <p>End Users and Business Clients are informed that their contact details (including email address, name, and organisation) may be used to send marketing communications. End Users will only receive marketing communications where they have provided explicit consent through the Platform interface (e.g., an unchecked opt-in checkbox at registration or within account settings) or as otherwise permitted by applicable law. Business Clients may receive marketing communications based on legitimate interests, subject to the right to opt out.</p>
+                    </div>
+
+                    <div class="clause" data-num="6.5" style="border:none; box-shadow:none; padding:0; margin-top:16px;">
+                        <span class="clause-header">Opt-Out and Unsubscribe</span>
+                        <p>Recipients of marketing communications may opt out at any time by:</p>
+                        <ul class="clean">
+                            <li>clicking the unsubscribe link contained in every marketing email;</li>
+                            <li>updating communication preferences in their account settings on the Platform; or</li>
+                            <li>contacting the Company at [Contact Email].</li>
+                        </ul>
+                        <p style="margin-top:12px;">Opt-out requests will be honoured within the timeframe required by applicable law (e.g., immediately under GDPR; within 10 business days under CAN-SPAM; without delay under CASL) and at no cost to the recipient. Where an individual objects to direct marketing, the Company will cease all marketing processing immediately and will add the individual's contact details to a suppression list to prevent future marketing communications.</p>
+                    </div>
+                </div>
+
+                <div class="clause" data-num="6.1">
+                    <p>By accessing and using the Platform, Business Clients, their administrators, and End Users consent to and authorise the collection, processing, storage, and use of Personal Data as described in this Privacy Policy and any applicable consents presented through the Platform interface.</p>
+                </div>
+
+                <div class="clause" data-num="6.3">
+                    <span class="clause-header">Business Client Responsibility</span>
+                    <p>Business Clients acknowledge and warrant that they have obtained all necessary consents, authorisations, and lawful bases from their End Users prior to submitting End User data to the Platform. The Company relies on Business Clients' representations regarding the lawfulness of data submission.</p>
+                </div>
+
+                <div class="clause" data-num="6.4">
+                    <span class="clause-header">Withdrawal of Consent</span>
+                    <p>Where processing is based on consent, data subjects may withdraw their consent at any time by contacting [Contact Email]. Withdrawal of consent does not affect the lawfulness of processing carried out prior to withdrawal.</p>
+                </div>
+            </section>
+
+            <!-- Section 7 -->
+            <section class="section" id="sharing">
+                <h2><span class="section-num">7</span> Data Sharing and Disclosure</h2>
+
+                <div class="clause" data-num="7.1">
+                    <span class="clause-header">No Sale for Marketing</span>
+                    <p>The Company does not sell, rent, or trade Personal Data to third parties for marketing purposes. The Company does not "share" Personal Data for cross-context behavioural advertising as defined under the CCPA/CPRA.</p>
+                </div>
+
+                <div class="clause" data-num="7.2">
+                    <span class="clause-header">Authorised Disclosures</span>
+                    <p>The Company may disclose Personal Data in the following circumstances:</p>
+                </div>
+
+                <div class="sub-clause">
+                    <strong>7.2.2 Sub-Processors and Service Providers</strong><br>
+                    The Company engages third-party sub-processors to assist in delivering the Platform, including cloud hosting providers, identity verification services, credit reference agencies, OCR and AI processing providers, email delivery services, email marketing platforms, customer relationship management (CRM) systems, communication delivery services, analytics providers, and security monitoring services. All sub-processors are subject to binding data processing agreements requiring equivalent data protection standards.
+                </div>
+            </section>
+
+            <!-- Section 8 -->
+            <section class="section" id="transfers">
+                <h2><span class="section-num">8</span> Cross-Border Data Transfers</h2>
+                <div class="clause" data-num="8.1">
+                    <p>The Platform operates globally and Personal Data may be transferred to, stored in, and processed in countries other than the country in which it was originally collected. Such countries may have different data protection laws.</p>
+                </div>
+                <div class="clause" data-num="8.2">
+                    <p>Where Personal Data originating from the European Economic Area (EEA), the United Kingdom, or other jurisdictions with cross-border transfer restrictions is transferred outside those jurisdictions, the Company implements appropriate safeguards including:</p>
+                </div>
+                <div class="sub-clause"><strong>8.2.1</strong> Standard Contractual Clauses (SCCs) approved by the European Commission or the UK Information Commissioner's Office;</div>
+                <div class="sub-clause"><strong>8.2.2</strong> Adequacy decisions recognising the destination country's equivalent level of data protection;</div>
+                <div class="sub-clause"><strong>8.2.3</strong> Binding Corporate Rules where applicable;</div>
+                <div class="sub-clause"><strong>8.2.4</strong> Other legally approved transfer mechanisms under applicable data protection law;</div>
+                <div class="sub-clause"><strong>8.2.5</strong> Explicit consent of the data subject where no other transfer mechanism is available.</div>
+            </section>
+
+            <!-- Section 9 -->
+            <section class="section" id="retention">
+                <h2><span class="section-num">9</span> Data Retention</h2>
+
+                <div class="marketing-highlight">
+                    <h4>🗓️ Marketing Retention</h4>
+                    <div class="clause" data-num="9.2.5" style="border:none; box-shadow:none; padding:0;">
+                        <span class="clause-header">Marketing Data</span>
+                        <p>Active marketing contact lists and engagement data are retained for as long as the individual maintains an active relationship with the Company or until they withdraw consent or opt out. Marketing suppression lists (records of individuals who have opted out) are retained indefinitely to ensure compliance with opt-out obligations and to prevent inadvertent re-contact, unless a shorter period is required or permitted by applicable law.</p>
+                    </div>
+                </div>
+
+                <div class="clause" data-num="9.1">
+                    <p>The Company retains Personal Data only for as long as necessary to fulfil the purposes for which it was collected, to comply with applicable legal and regulatory retention obligations, to resolve disputes, and to enforce agreements.</p>
+                </div>
+
+                <div class="clause" data-num="9.2">
+                    <span class="clause-header">General Retention Principles</span>
+                    <p>Specific retention periods depend on the nature of the data and the applicable legal requirements. As a general guide:</p>
+                </div>
+                <div class="sub-clause"><strong>9.2.1</strong> End User Personal Data collected through portals is retained for the duration of the Business Client's subscription and for a post-termination period as required by law or agreed in the Business Client's data processing agreement.</div>
+                <div class="sub-clause"><strong>9.2.2</strong> Audit trail data and compliance records may be retained for periods of up to seven (7) years, or longer where required by applicable financial services, anti-money laundering, or tax regulations.</div>
+            </section>
+
+            <!-- Section 10 -->
+            <section class="section" id="security">
+                <h2><span class="section-num">10</span> Data Security</h2>
+                <div class="clause" data-num="10.1">
+                    <p>The Company implements and maintains comprehensive technical, organisational, and administrative security measures designed to protect Personal Data against unauthorised access, disclosure, alteration, loss, or destruction, including:</p>
+                </div>
+                <div class="sub-clause"><strong>10.1.1 Encryption:</strong> All data transmitted to and from the Platform is encrypted using industry-standard TLS (Transport Layer Security) protocols. Data at rest is encrypted using AES-256 or equivalent encryption standards.</div>
+                <div class="sub-clause"><strong>10.1.2 Access Controls:</strong> Role-based access controls, multi-factor authentication, and least-privilege access policies are implemented to restrict access to Personal Data to authorised personnel only.</div>
+                <div class="sub-clause"><strong>10.1.3 Secure Infrastructure:</strong> The Platform is hosted on enterprise-grade cloud infrastructure with physical security, redundancy, and availability controls.</div>
+            </section>
+
+            <!-- Section 11 -->
+            <section class="section" id="breach">
+                <h2><span class="section-num">11</span> Data Breach Response</h2>
+                <div class="clause" data-num="11.1">
+                    <p>In the event of a Data Breach affecting Personal Data, the Company will:</p>
+                </div>
+                <div class="sub-clause"><strong>11.1.1</strong> Promptly investigate and contain the breach;</div>
+                <div class="sub-clause"><strong>11.1.2</strong> Notify affected Business Clients without undue delay, and in any event within the timeframe required by applicable law (e.g., 72 hours under GDPR; 30 days under CCPA);</div>
+                <div class="sub-clause"><strong>11.1.3</strong> Assist Business Clients in fulfilling their own regulatory notification obligations to affected End Users and supervisory authorities, where applicable;</div>
+                <div class="sub-clause"><strong>11.1.4</strong> Maintain records of all Data Breaches, including those that do not require notification;</div>
+                <div class="sub-clause"><strong>11.1.5</strong> Implement remediation measures to prevent recurrence.</div>
+            </section>
+
+            <!-- Section 12 -->
+            <section class="section" id="ai">
+                <h2><span class="section-num">12</span> AI-Powered Processing</h2>
+                <div class="clause" data-num="12.2">
+                    <span class="clause-header">Accuracy Disclaimer</span>
+                    <p>AI-generated outputs, including data extraction results, document classifications, compliance flags, and automated assessments, are provided as tools to assist Business Clients and their personnel. They are not infallible and may contain errors, omissions, or inaccuracies. Business Clients are solely responsible for reviewing, verifying, and validating all AI-generated outputs before relying on them for any decision-making purpose.</p>
+                </div>
+                <div class="clause" data-num="12.5">
+                    <span class="clause-header">No Reliance Warranty</span>
+                    <p>The Company makes no warranty, representation, or guarantee regarding the accuracy, completeness, reliability, or fitness for purpose of any AI-generated analysis, OCR output, data extraction result, or automated assessment produced by the Platform.</p>
+                </div>
+            </section>
+
+            <!-- Section 13 -->
+            <section class="section" id="rights">
+                <h2><span class="section-num">13</span> Your Privacy Rights</h2>
+
+                <div class="marketing-highlight">
+                    <h4>🛡️ Right to Object to Marketing</h4>
+                    <div class="clause" data-num="13.1.6" style="border:none; box-shadow:none; padding:0;">
+                        <span class="clause-header">Right to Object</span>
+                        <p>The right to object to processing based on legitimate interests or for direct marketing purposes. Where an objection is received in relation to direct marketing, the Company will cease processing Personal Data for such purposes immediately, add the individual to a suppression list, and confirm the objection to the data subject.</p>
+                    </div>
+                </div>
+
+                <div class="clause" data-num="13.1.1">
+                    <span class="clause-header">Right of Access</span>
+                    <p>The right to obtain confirmation of whether Personal Data is being processed and, if so, to receive a copy of that data.</p>
+                </div>
+
+                <div class="clause" data-num="13.1.3">
+                    <span class="clause-header">Right to Erasure ('Right to be Forgotten')</span>
+                    <p>The right to request deletion of Personal Data where it is no longer necessary, where consent is withdrawn, or where processing is unlawful, subject to applicable retention obligations.</p>
+                </div>
+
+                <div class="clause" data-num="13.1.9">
+                    <span class="clause-header">CCPA Rights</span>
+                    <p>California residents have additional rights under the CCPA/CPRA, including the right to know, the right to delete, the right to opt-out of sale or sharing of personal information, the right to correct, the right to limit use of sensitive personal information, and the right of non-discrimination.</p>
+                </div>
+
+                <div class="clause" data-num="13.3">
+                    <span class="clause-header">Direct Requests</span>
+                    <p>Requests may also be submitted directly to the Company at [Contact Email]. The Company will respond within the timeframes required by applicable law.</p>
+                </div>
+            </section>
+
+            <!-- Section 14 -->
+            <section class="section" id="children">
+                <h2><span class="section-num">14</span> Children's Privacy</h2>
+                <div class="clause" data-num="14.1">
+                    <p>The Platform is not directed at children under the age of 18 (or the applicable minimum age in the relevant jurisdiction) and is intended for use by adults and organisations in professional and commercial contexts.</p>
+                </div>
+                <div class="clause" data-num="14.2">
+                    <p>The Company does not knowingly collect Personal Data from children. If it becomes aware that Personal Data of a child has been collected without parental or guardian consent, the Company will take steps to delete such data promptly.</p>
+                </div>
+            </section>
+
+            <!-- Section 15 -->
+            <section class="section" id="third-party">
+                <h2><span class="section-num">15</span> Third-Party Links and Integrations</h2>
+                <div class="clause" data-num="15.1">
+                    <p>The Platform may include links to third-party websites, services, or applications. The Company is not responsible for the privacy practices or content of such third parties. Users are encouraged to review the privacy policies of any third-party services they access.</p>
+                </div>
+            </section>
+
+            <!-- Section 16 -->
+            <section class="section" id="disclaimer">
+                <h2><span class="section-num">16</span> Disclaimer Provisions</h2>
+
+                <div class="notice">
+                    <strong>Integral Disclaimer</strong>
+                    The following disclaimer provisions are integral to this Privacy Policy and govern the Company's liability in respect of privacy and data protection matters.
+                </div>
+
+                <div class="clause" data-num="16.1">
+                    <span class="clause-header">No Guarantee of Absolute Security</span>
+                    <p>While the Company employs commercially reasonable technical and organisational security measures, no digital transmission or storage system is entirely immune from interception, breach, or compromise. THE COMPANY DOES NOT WARRANT OR GUARANTEE THAT PERSONAL DATA WILL BE IMMUNE FROM UNAUTHORISED ACCESS, DISCLOSURE, OR DESTRUCTION.</p>
+                </div>
+
+                <div class="clause" data-num="16.4">
+                    <span class="clause-header">AI and Automated Processing Disclaimer</span>
+                    <p>AI-generated outputs, OCR results, data extraction outputs, and automated assessments produced by the Platform are provided "as is" for informational and workflow assistance purposes only. THE COMPANY EXPRESSLY DISCLAIMS ALL LIABILITY FOR DECISIONS MADE, LOSSES INCURRED, OR ACTIONS TAKEN IN RELIANCE ON AI-GENERATED OUTPUTS, AUTOMATED ANALYSES, OR OCR RESULTS WITHOUT INDEPENDENT VERIFICATION BY QUALIFIED PROFESSIONALS.</p>
+                </div>
+
+                <div class="marketing-highlight">
+                    <h4>📧 Marketing Disclaimer</h4>
+                    <div class="clause" data-num="16.9" style="border:none; box-shadow:none; padding:0;">
+                        <span class="clause-header">Marketing Communication Accuracy</span>
+                        <p>The Company does not warrant that marketing communications will be received without delay, error, or misdirection. Recipients are responsible for ensuring their contact details are accurate and up to date. THE COMPANY ACCEPTS NO LIABILITY FOR LOSSES ARISING FROM MARKETING EMAILS BEING BLOCKED BY SPAM FILTERS, FIREWALLS, OR INCORRECT CONTACT DETAILS PROVIDED BY THE DATA SUBJECT.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 17 -->
+            <section class="section" id="cookies">
+                <h2><span class="section-num">17</span> Cookies</h2>
+                <div class="clause" data-num="17.1">
+                    <p>The Platform uses cookies and similar tracking technologies as described in the separate Cookie Policy available at [Website URL]. The Cookie Policy forms part of this Privacy Policy and is incorporated herein by reference.</p>
+                </div>
+            </section>
+
+            <!-- Section 18 -->
+            <section class="section" id="changes">
+                <h2><span class="section-num">18</span> Changes to This Privacy Policy</h2>
+                <div class="clause" data-num="18.1">
+                    <p>The Company reserves the right to amend this Privacy Policy at any time. Material changes will be notified to Business Clients via email or prominent notice on the Platform with reasonable advance notice, and to End Users through the Platform interface or Business Client communications.</p>
+                </div>
+                <div class="clause" data-num="18.2">
+                    <p>Continued use of the Platform following notification of material changes constitutes acceptance of the updated Privacy Policy. If a Business Client or End User does not agree with material changes, they should discontinue use of the Platform.</p>
+                </div>
+            </section>
+
+            <!-- Section 19 -->
+            <section class="section" id="contact">
+                <h2><span class="section-num">19</span> Data Protection Officer and Contact</h2>
+                <div class="clause" data-num="19.1">
+                    <p>For privacy enquiries, data subject rights requests, complaints, or further information regarding this Privacy Policy, please contact:</p>
+                    <div class="sub-clause" style="background: var(--bg); border-left-color: var(--mid-blue);">
+                        <strong>Privacy and Data Protection Officer</strong><br>
+                        [Company Name]<br>
+                        Email: [Contact Email]<br>
+                        Website: [Website URL]<br>
+                        Postal Address: [Company Address]
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 20 -->
+            <section class="section" id="governing">
+                <h2><span class="section-num">20</span> Governing Law</h2>
+                <div class="clause" data-num="20.1">
+                    <p>This Privacy Policy is governed by the laws of [Jurisdiction], without prejudice to applicable data protection laws in the jurisdictions in which data subjects are located, and without prejudice to any mandatory rights of data subjects under applicable local law.</p>
+                </div>
+            </section>
+
+            <div class="doc-footer">
+                <strong>— END OF PRIVACY POLICY —</strong>
+                <p>[Company Name] &nbsp;|&nbsp; [Platform Name] &nbsp;|&nbsp; [Website URL] &nbsp;|&nbsp; [Effective Date]</p>
+            </div>
+        </main>
+    </div>
+
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        // Active TOC highlighting
+        const sections = document.querySelectorAll('.section');
+        const tocLinks = document.querySelectorAll('.toc-list a');
+        const backToTop = document.getElementById('backToTop');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -80% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    tocLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Back to top visibility
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

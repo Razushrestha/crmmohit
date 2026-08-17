@@ -1,0 +1,56 @@
+---
+alwaysApply: true
+---
+
+# Backend Rule 01 - Architecture
+
+> Scope: `document-be` (Laravel)
+> Enforcement: strict
+
+## Core Principle
+
+Backend owns business truth, security enforcement, and data integrity.
+
+- API contracts are stable and versioned.
+- Domain behavior lives in actions/services.
+- Data access and side effects are explicit and testable.
+
+## Required Structure
+
+```text
+document-be/
+├── app/
+│   ├── Http/Controllers/Api/
+│   ├── Http/Requests/
+│   ├── Actions/
+│   ├── Services/
+│   ├── Repositories/
+│   ├── Policies/
+│   ├── Models/
+│   ├── Events/
+│   ├── Listeners/
+│   └── Jobs/
+├── database/migrations/
+└── routes/api.php
+```
+
+## Layer Rules
+
+- Controllers: request/response orchestration only.
+- Form Requests: validation and request-level auth.
+- Actions/Services: business workflows and state transitions.
+- Repositories: query complexity, eager loading, and caching boundaries.
+- Jobs: asynchronous work and external integrations.
+
+## Data/Infrastructure Rules
+
+- MySQL is source of record.
+- Redis is cache, queue, and ephemeral auth/rate-limit state.
+- S3 is private object storage with presigned URL access.
+- All schema changes through migrations.
+
+## Prohibited
+
+- Business logic in controllers
+- Direct external API calls from controllers
+- Untested hidden side effects in model events
